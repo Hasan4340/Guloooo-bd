@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise</title>
+
+<style>
+body{
+    margin:0;
+    background:#FFD93D;
+    font-family:'Segoe UI',sans-serif;
+    overflow-x:hidden;
+    text-align:center;
+}
+
+/* Password Screen */
+#lock{
+    position:fixed;
+    inset:0;
+    background:#FFD93D;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:10;
+}
+#lock input{
+    padding:12px;
+    border-radius:20px;
+    border:none;
+    font-size:18px;
+    text-align:center;
+}
+#lock button{
+    margin-top:10px;
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    background:#ff4081;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+/* Card */
+.card{
+    background:#fff8dc;
+    border-radius:20px;
+    padding:25px;
+    max-width:850px;
+    margin:80px auto;
+    box-shadow:0 10px 25px rgba(0,0,0,0.25);
+    position:relative;
+    z-index:2;
+    display:none;
+}
+
+h1{color:#ff6f00;}
+p{font-size:18px;line-height:1.7;}
+.urdu{font-size:20px;direction:rtl;margin-top:20px;}
+.footer{margin-top:30px;font-size:22px;color:#ff4081;}
+
+button.music{
+    background:#ff4081;
+    border:none;
+    color:white;
+    padding:10px 20px;
+    border-radius:25px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+/* 🎈 Balloons */
+.balloon{
+    position:fixed;
+    bottom:-150px;
+    width:50px;
+    height:65px;
+    border-radius:50%;
+    animation:float 10s linear infinite;
+    z-index:1;
+}
+.balloon::after{
+    content:"";
+    position:absolute;
+    width:2px;
+    height:40px;
+    background:#555;
+    left:50%;
+    top:65px;
+}
+@keyframes float{
+    to{transform:translateY(-120vh);}
+}
+
+/* 🌟 Stars */
+.star{
+    position:fixed;
+    width:4px;
+    height:4px;
+    background:white;
+    animation:twinkle 2s infinite;
+}
+@keyframes twinkle{
+    0%,100%{opacity:0;}
+    50%{opacity:1;}
+}
+
+/* 🎆 Fireworks */
+.firework{
+    position:fixed;
+    width:6px;
+    height:6px;
+    background:white;
+    border-radius:50%;
+    animation:explode 1.2s ease-out forwards;
+}
+@keyframes explode{
+    from{transform:scale(1);opacity:1;}
+    to{transform:scale(25);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔐 Lock Screen -->
+<div id="lock">
+    <h2>🎁 Enter Secret Password</h2>
+    <input type="password" id="pass" placeholder="Password">
+    <button onclick="unlock()">Unlock 🎉</button>
+</div>
+
+<!-- 🎵 Music -->
+<audio id="music" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<button class="music" onclick="document.getElementById('music').play()">🎵 Play Birthday Music</button>
+
+<div class="card" id="card">
+    <h1>🎉 Happy Birthday 🎂</h1>
+
+    <p>
+        HaPpy biRthdAy to the little star of my room <b>(Dr. Gulzaib Fatima)</b> ❤️🥺🫂..<br>
+        Many many returns of the day 🤩🥳  
+        May Allah grant you many successes in your future life 🌟, and may this year be filled with happiness for you 😊✨.  
+        May Allah bless you with good health 💪 and a long life 🕊️, and grant you happiness 😇 and good fortune 🌸🤍  
+        Never be sad you look best when you are always smiling and laughing 😊.  
+        You are our room’s small packet with a big blast 💥..  
+        She is the girl who cares about me the most 🤍 and supports me in everything 🤝✨.  
+        Finding a way friend like her is nothing less than a blessing 🌸🙏.  
+        I am very lucky to have her 🍀💫.  
+        May Allah always keep her happy 🤲😊...
+    </p>
+
+    <div class="urdu">
+        جنم دن مبارک لڑکی 🎉🎂💖<br><br>
+        اللہ کرے تمہاری زندگی خوشیوں ✨، مسکراہٹوں 😊 اور کامیابیوں 🌸 سے بھری رہے۔  
+        ہر آنے والا دن تمہارے لیے نئی خوشیاں لائے 🤍🎁۔  
+        ہمیشہ ہنستی مسکراتی رہو 💕🌷۔
+    </div>
+
+    <div class="footer">
+        Once again HaPpy birthdAy Guloooo 😘🫂🥳❤️🤩
+    </div>
+</div>
+
+<script>
+// 🔐 Password Logic
+function unlock(){
+    if(document.getElementById("pass").value === "Guloooo"){
+        document.getElementById("lock").style.display="none";
+        document.getElementById("card").style.display="block";
+        document.getElementById("music").play();
+        fireworks();
+    } else {
+        alert("Wrong password 😅 Try again");
+    }
+}
+
+// 🎈 Balloons
+for(let i=0;i<15;i++){
+    let b=document.createElement("div");
+    b.className="balloon";
+    b.style.left=Math.random()*100+"vw";
+    b.style.background=`hsl(${Math.random()*360},100%,60%)`;
+    b.style.animationDuration=(8+Math.random()*6)+"s";
+    document.body.appendChild(b);
+}
+
+// 🌟 Stars
+for(let i=0;i<60;i++){
+    let s=document.createElement("div");
+    s.className="star";
+    s.style.left=Math.random()*100+"vw";
+    s.style.top=Math.random()*100+"vh";
+    document.body.appendChild(s);
+}
+
+// 🎆 Fireworks
+function fireworks(){
+    setInterval(()=>{
+        let f=document.createElement("div");
+        f.className="firework";
+        f.style.left=Math.random()*100+"vw";
+        f.style.top=Math.random()*100+"vh";
+        f.style.background=`hsl(${Math.random()*360},100%,60%)`;
+        document.body.appendChild(f);
+        setTimeout(()=>f.remove(),1200);
+    },400);
+}
+
+// Fireworks on click
+document.addEventListener("click",fireworks);
+</script>
+
+</body>
+</html>
